@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AUTOLAB: Toyota GT86 2012-2016 OEM Brembo brake upgrade project, technical research and retrofit documentation.">
+<title>GT86 OEM Brembo Upgrade | AUTOLAB</title>
+<style>
+:root{
+ --bg:#111820;--panel:#1b2632;--panel2:#202e3d;--blue:#58a6ff;
+ --blue2:#2675c9;--text:#f1f5f9;--muted:#aab8c6;--line:#344354;
+ --warn:#f0b45b;--green:#73c991;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.7 Arial,Helvetica,sans-serif}
+a{color:var(--blue)}
+header{position:sticky;top:0;z-index:10;background:rgba(17,24,32,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px}
+.logo{font-size:25px;font-weight:900;letter-spacing:2px;text-decoration:none;color:var(--text)}
+.logo span{color:var(--blue)}
+.navright{display:flex;align-items:center;gap:20px}
+.navlinks{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+.navlinks a{text-decoration:none;color:var(--muted);font-size:13px}
+.navlinks a:hover{color:var(--blue)}
+.lang{display:flex;border:1px solid var(--line);border-radius:7px;padding:3px;gap:3px}
+.lang button{border:0;background:transparent;color:var(--muted);padding:6px 9px;border-radius:4px;font-weight:bold;cursor:pointer}
+.lang button.active{background:var(--blue);color:#101820}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+.hero{padding:68px 0 42px}
+.eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--blue);font-weight:bold}
+h1{font-size:clamp(35px,6vw,64px);line-height:1.08;letter-spacing:-1.8px;margin:12px 0}
+h1 span{color:var(--blue)}
+.lead{max-width:760px;color:var(--muted);font-size:18px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+.pill{border:1px solid var(--line);background:var(--panel);padding:5px 10px;border-radius:30px;font-size:11px;color:var(--muted);letter-spacing:.6px}
+.pill.blue{color:var(--blue);border-color:#37638c}
+.notice{margin:24px 0;background:#30291e;border:1px solid #70552e;border-left:4px solid var(--warn);padding:17px 19px;border-radius:7px;color:#f4dfbd}
+.notice strong{color:#ffd18a}
+section{padding:34px 0;scroll-margin-top:90px}
+h2{font-size:27px;line-height:1.2;margin-bottom:12px}
+h3{font-size:18px;margin:18px 0 8px}
+p{margin:9px 0;color:var(--muted)}
+strong{color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin:18px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:17px}
+.card .k{font-size:11px;color:var(--blue);letter-spacing:1.4px;text-transform:uppercase}
+.card .v{font-size:23px;font-weight:bold;margin:5px 0}
+.card p{font-size:13px;margin:0}
+table{width:100%;border-collapse:collapse;margin:15px 0;background:var(--panel);border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--panel2);color:var(--text);font-size:13px}
+td{color:var(--muted);font-size:14px}
+.callout{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:8px;margin:15px 0}
+.callout.blue{border-left:4px solid var(--blue)}
+.callout.warn{border-left:4px solid var(--warn)}
+ul,ol{padding-left:23px;color:var(--muted);margin:10px 0}
+li{margin:7px 0}
+.steps{counter-reset:step}
+.step{position:relative;margin:13px 0;padding:16px 17px 16px 58px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.step:before{counter-increment:step;content:counter(step);position:absolute;left:17px;top:16px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#101820;font-weight:bold}
+.tag{display:inline-block;color:var(--warn);font-size:11px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+.checklist label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.checklist input{margin-top:6px;accent-color:var(--blue)}
+.sources li{overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);margin-top:35px;padding:27px 0 40px;color:var(--muted);font-size:13px}
+.small{font-size:12px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:720px){nav{flex-wrap:wrap;justify-content:center}.navright{width:100%;justify-content:center;flex-wrap:wrap}.navlinks{justify-content:center;gap:12px}.hero{padding-top:45px}th,td{padding:9px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+ <nav>
+  <a class="logo" href="../../index.html">AUTO<span>LAB</span></a>
+  <div class="navright">
+   <ul class="navlinks">
+    <li><a href="#overview" data-i18n="navOverview">Resumen</a></li>
+    <li><a href="#specs" data-i18n="navSpecs">Especificaciones</a></li>
+    <li><a href="#compatibility" data-i18n="navCompatibility">Compatibilidad</a></li>
+    <li><a href="#plan" data-i18n="navPlan">Plan de trabajo</a></li>
+    <li><a href="#sources" data-i18n="navSources">Fuentes</a></li>
+   </ul>
+   <div class="lang" aria-label="Language selector">
+    <button id="esBtn" class="active" type="button">ES</button>
+    <button id="enBtn" type="button">EN</button>
+   </div>
+  </div>
+ </nav>
+</header>
+
+<main class="wrap">
+ <div class="hero" id="overview">
+  <div class="eyebrow" data-i18n="eyebrow">PROYECTO TÉCNICO · SISTEMA DE FRENOS</div>
+  <h1>TOYOTA GT86<br><span data-i18n="titleAccent">OEM BREMBO UPGRADE</span></h1>
+  <p class="lead" data-i18n="lead">Documentación de investigación para adaptar el sistema Brembo original del GT86 posterior a un GT86 de primera fase (2012–2016).</p>
+  <div class="meta">
+   <span class="pill blue">TOYOTA GT86 / ZN6</span><span class="pill">2012–2016 TARGET</span><span class="pill">OEM RETROFIT</span><span class="pill">ES / EN</span>
+  </div>
+  <div class="notice">
+   <strong data-i18n="safetyTitle">SEGURIDAD — DOCUMENTO DE INVESTIGACIÓN</strong>
+   <div data-i18n="safetyText">Los frenos son un sistema crítico para la seguridad. Esta página no es un manual de instalación ni confirma que el conjunto sea plug-and-play. La compatibilidad, referencias, pares de apriete, procedimiento de purgado y legalidad deben verificarse para el VIN y mercado concretos con documentación Toyota y un profesional cualificado.</div>
+  </div>
+ </div>
+
+ <section>
+  <h2 data-i18n="projectAim">Objetivo del proyecto</h2>
+  <p data-i18n="aimText">Investigar y documentar una conversión a componentes Brembo OEM, tomando como referencia el equipo instalado por Toyota en la gama GT86 2018 en España. El objetivo es determinar qué piezas originales hacen falta, qué elementos del coche receptor pueden mantenerse y qué comprobaciones son obligatorias antes de comprar o montar nada.</p>
+  <div class="grid">
+   <div class="card"><div class="k" data-i18n="target">VEHÍCULO RECEPTOR</div><div class="v">GT86</div><p data-i18n="targetDesc">Primera fase, años 2012–2016. Confirmar fecha de fabricación, versión y mercado.</p></div>
+   <div class="card"><div class="k" data-i18n="donor">REFERENCIA DONANTE</div><div class="v">GT86 2018</div><p data-i18n="donorDesc">Gama española anunciada con sistema Brembo de serie. Confirmar año/modelo y referencias por VIN.</p></div>
+   <div class="card"><div class="k" data-i18n="status">ESTADO</div><div class="v" data-i18n="research">Investigación</div><p data-i18n="statusDesc">Todavía no hay lista de piezas validada ni instalación documentada.</p></div>
+  </div>
+ </section>
+
+ <section id="specs">
+  <h2 data-i18n="specTitle">Configuración Brembo de referencia</h2>
+  <p data-i18n="specIntro">Toyota España describe el equipo Brembo de la gama 2018 con pinzas de cuatro pistones delante y dos detrás. Toyota Australia publica espesores y diámetros de disco para su configuración Brembo; las especificaciones pueden variar por mercado y deben contrastarse antes de usarlas para comprar recambios.</p>
+  <div class="grid">
+   <div class="card"><div class="k" data-i18n="frontAxle">EJE DELANTERO</div><div class="v">4 pistones</div><p data-i18n="frontDesc">Disco ventilado · 326 mm de diámetro · 30 mm de espesor según Toyota Australia.</p></div>
+   <div class="card"><div class="k" data-i18n="rearAxle">EJE TRASERO</div><div class="v">2 pistones</div><p data-i18n="rearDesc">Disco ventilado · 316 mm de diámetro · 20 mm de espesor según Toyota Australia.</p></div>
+  </div>
+  <table>
+   <thead><tr><th data-i18n="tableItem">Elemento</th><th data-i18n="tableSpec">Dato publicado</th><th data-i18n="tableNote">Observación</th></tr></thead>
+   <tbody>
+    <tr><td data-i18n="frontCaliper">Pinza delantera</td><td>4 pistones</td><td data-i18n="verifyMarket">Confirmar referencia y lado por VIN/mercado.</td></tr>
+    <tr><td data-i18n="frontDisc">Disco delantero</td><td>326 × 30 mm</td><td data-i18n="diameterThickness">Diámetro × espesor; dato de Toyota Australia.</td></tr>
+    <tr><td data-i18n="rearCaliper">Pinza trasera</td><td>2 pistones</td><td data-i18n="verifyMarket">Confirmar referencia y lado por VIN/mercado.</td></tr>
+    <tr><td data-i18n="rearDisc">Disco trasero</td><td>316 × 20 mm</td><td data-i18n="diameterThickness">Diámetro × espesor; dato de Toyota Australia.</td></tr>
+    <tr><td data-i18n="pads">Pastillas</td><td data-i18n="specificPads">Compuesto específico</td><td data-i18n="padNote">Identificar referencias exactas delanteras y traseras.</td></tr>
+   </tbody>
+  </table>
+  <div class="callout blue"><strong data-i18n="specCautionTitle">Nota sobre medidas</strong><p data-i18n="specCaution">La nota de prensa de Toyota España confirma los diámetros de 326 y 316 mm, pero su texto publicado contiene una inconsistencia en el espesor. Por eso esta ficha utiliza 326 × 30 mm y 316 × 20 mm, que aparecen en la nota oficial australiana. Verificar siempre con el catálogo de piezas del mercado del vehículo.</p></div>
+ </section>
+
+ <section id="compatibility">
+  <h2 data-i18n="compatTitle">Compatibilidad: comprobaciones pendientes</h2>
+  <p data-i18n="compatIntro">No se debe dar por hecho que el conjunto Brembo de la versión posterior se instala directamente en un GT86 2012–2016. Antes de definir el kit OEM hay que comparar catálogos y medidas de ambos vehículos.</p>
+  <div class="callout warn"><strong data-i18n="noAssume">No asumir compatibilidad directa.</strong><p data-i18n="noAssumeText">Que el sistema Brembo sea original de un GT86 no demuestra por sí solo que todas las piezas encajen en cualquier año, acabado o mercado de GT86.</p></div>
+  <div class="checklist">
+   <label><input type="checkbox"><span data-i18n="check1">Obtener VIN, fecha de fabricación, mercado y acabado del GT86 receptor.</span></label>
+   <label><input type="checkbox"><span data-i18n="check2">Obtener VIN o referencias exactas del vehículo donante Brembo.</span></label>
+   <label><input type="checkbox"><span data-i18n="check3">Comparar manguetas, anclajes, soportes y tornillería de pinza.</span></label>
+   <label><input type="checkbox"><span data-i18n="check4">Confirmar desplazamiento, diámetro, espesor, altura y campana de los discos.</span></label>
+   <label><input type="checkbox"><span data-i18n="check5">Comprobar latiguillos, racores, sensores y recorrido sin tensión.</span></label>
+   <label><input type="checkbox"><span data-i18n="check6">Verificar llanta: diámetro interior, forma de radios y holgura con pinza.</span></label>
+   <label><input type="checkbox"><span data-i18n="check7">Verificar freno de estacionamiento trasero y compatibilidad del conjunto de disco.</span></label>
+   <label><input type="checkbox"><span data-i18n="check8">Confirmar cilindro maestro, servofreno, ABS/VSC y equilibrio de frenada.</span></label>
+   <label><input type="checkbox"><span data-i18n="check9">Obtener pares de apriete y procedimiento de montaje/purgado de manual Toyota aplicable.</span></label>
+   <label><input type="checkbox"><span data-i18n="check10">Consultar homologación y requisitos ITV en España antes de circular.</span></label>
+  </div>
+  <p class="small" data-i18n="checklistNote">La lista es un control de investigación. Marcar una casilla solo cuando exista documentación que lo respalde.</p>
+ </section>
+
+ <section>
+  <h2 data-i18n="partsTitle">Lista preliminar de componentes</h2>
+  <p data-i18n="partsIntro">La siguiente lista sirve para organizar la búsqueda. No son referencias de compra ni confirma que cada componente sea necesario o compatible.</p>
+  <table>
+   <thead><tr><th data-i18n="component">Componente</th><th data-i18n="whatToConfirm">Qué confirmar</th><th data-i18n="state">Estado</th></tr></thead>
+   <tbody>
+    <tr><td data-i18n="frontCalipers">Pinzas delanteras (izq./der.)</td><td data-i18n="partConfirm1">Referencia OEM, pistones, soportes y tornillería.</td><td data-i18n="pending">Pendiente</td></tr>
+    <tr><td data-i18n="rearCalipers">Pinzas traseras (izq./der.)</td><td data-i18n="partConfirm2">Referencia OEM, mecanismo de estacionamiento y anclaje.</td><td data-i18n="pending">Pendiente</td></tr>
+    <tr><td data-i18n="discs">Discos delanteros y traseros</td><td data-i18n="partConfirm3">Diámetro, espesor, altura, offset, ventilación y sentido.</td><td data-i18n="pending">Pendiente</td></tr>
+    <tr><td data-i18n="padsRows">Pastillas y herrajes</td><td data-i18n="partConfirm4">Referencias, sensores si aplica, clips y muelles.</td><td data-i18n="pending">Pendiente</td></tr>
+    <tr><td data-i18n="hoses">Latiguillos y racores</td><td data-i18n="partConfirm5">Longitud, roscas, asientos y homologación.</td><td data-i18n="pending">Pendiente</td></tr>
+    <tr><td data-i18n="other">Guardapolvos, chapas y fijaciones</td><td data-i18n="partConfirm6">Interferencias, protección y referencias por catálogo.</td><td data-i18n="pending">Pendiente</td></tr>
+   </tbody>
+  </table>
+ </section>
+
+ <section id="plan">
+  <h2 data-i18n="planTitle">Plan de trabajo del proyecto</h2>
+  <div class="steps">
+   <div class="step"><strong data-i18n="step1Title">Identificar los dos vehículos</strong><p data-i18n="step1Text">Registrar VIN/mercado/acabado del GT86 2012–2016 y localizar un donante o catálogo fiable del GT86 Brembo.</p></div>
+   <div class="step"><strong data-i18n="step2Title">Cruzar referencias OEM</strong><p data-i18n="step2Text">Consultar catálogo Toyota por VIN y comparar cada referencia del sistema de frenos, sin comprar piezas basándose solo en el año.</p></div>
+   <div class="step"><strong data-i18n="step3Title">Validar geometría y sistema</strong><p data-i18n="step3Text">Verificar anclajes, discos, llantas, hidráulica, ABS/VSC y freno de estacionamiento con documentación técnica.</p></div>
+   <div class="step"><strong data-i18n="step4Title">Revisar legalidad y montaje</strong><p data-i18n="step4Text">Consultar un ingeniero/servicio de homologación y un taller cualificado. Obtener el procedimiento y pares de apriete correctos.</p></div>
+   <div class="step"><strong data-i18n="step5Title">Documentar el resultado</strong><p data-i18n="step5Text">Añadir referencias verificadas, fotografías propias, facturas, mediciones y pruebas realizadas por profesionales.</p></div>
+  </div>
+ </section>
+
+ <section>
+  <h2 data-i18n="installTitle">Instalación y seguridad</h2>
+  <p data-i18n="installText">Esta página no proporciona instrucciones operativas para desmontar o montar frenos. Una intervención incorrecta puede provocar pérdida de frenada. El montaje, purgado, comprobación de fugas, verificación de ABS/VSC y prueba dinámica deben realizarse conforme al manual de reparación Toyota aplicable y por personal cualificado.</p>
+  <div class="callout blue"><strong data-i18n="legalTitle">Homologación en España</strong><p data-i18n="legalText">Una modificación del sistema de frenado puede considerarse reforma de importancia. Antes de realizarla, consulta el Manual de Reformas de Vehículos vigente, una estación ITV y un servicio técnico de reformas para conocer documentación, ensayos y legalización exigibles al caso concreto.</p></div>
+ </section>
+
+ <section id="sources">
+  <h2 data-i18n="sourcesTitle">Fuentes y documentación</h2>
+  <ol class="sources">
+   <li><a href="https://prensa.toyota.es/toyota-gt86-aun-mas-deportivo/" target="_blank" rel="noopener">Toyota España — Toyota GT86, aún más deportivo (4 diciembre 2017)</a>. Comunica la incorporación del sistema Brembo a la gama española 2018, pinzas de cuatro pistones delante y dos detrás, y diámetros de 326/316 mm.</li>
+   <li><a href="https://pressroom.toyota.com.au/PressRelease?pr-code=2118d324-fe42-486a-9dd3-aa5cbe9145f6" target="_blank" rel="noopener">Toyota Australia — Toyota 86 performance brake package</a>. Publica discos Brembo 326 × 30 mm delanteros y 316 × 20 mm traseros para su mercado.</li>
+   <li><a href="https://www.brembo.com/en/Varie/Brembo%20High%20Performance%20kits_August%202019.pdf" target="_blank" rel="noopener">Brembo — High Performance Kits catalogue (2019)</a>. Catálogo de kits Brembo aftermarket; no debe confundirse con referencias OEM Toyota.</li>
+  </ol>
+  <p class="small" data-i18n="sourceNote">Las fuentes públicas sirven como punto de partida. Para identificar referencias OEM y procedimientos de servicio se necesita el catálogo de piezas y manual de reparación correspondiente al VIN y mercado.</p>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <strong style="color:var(--blue)">AUTOLAB</strong> · <span data-i18n="footer">Biblioteca técnica de automoción</span><br>
+  <span class="small">GT86 OEM Brembo Upgrade · Research draft · ES / EN</span>
+ </div>
+</footer>
+
+<script>
+const translations={
+es:{
+navOverview:"Resumen",navSpecs:"Especificaciones",navCompatibility:"Compatibilidad",navPlan:"Plan de trabajo",navSources:"Fuentes",
+eyebrow:"PROYECTO TÉCNICO · SISTEMA DE FRENOS",titleAccent:"OEM BREMBO UPGRADE",
+lead:"Documentación de investigación para adaptar el sistema Brembo original del GT86 posterior a un GT86 de primera fase (2012–2016).",
+safetyTitle:"SEGURIDAD — DOCUMENTO DE INVESTIGACIÓN",
+safetyText:"Los frenos son un sistema crítico para la seguridad. Esta página no es un manual de instalación ni confirma que el conjunto sea plug-and-play. La compatibilidad, referencias, pares de apriete, procedimiento de purgado y legalidad deben verificarse para el VIN y mercado concretos con documentación Toyota y un profesional cualificado.",
+projectAim:"Objetivo del proyecto",
+aimText:"Investigar y documentar una conversión a componentes Brembo OEM, tomando como referencia el equipo instalado por Toyota en la gama GT86 2018 en España. El objetivo es determinar qué piezas originales hacen falta, qué elementos del coche receptor pueden mantenerse y qué comprobaciones son obligatorias antes de comprar o montar nada.",
+target:"VEHÍCULO RECEPTOR",targetDesc:"Primera fase, años 2012–2016. Confirmar fecha de fabricación, versión y mercado.",
+donor:"REFERENCIA DONANTE",donorDesc:"Gama española anunciada con sistema Brembo de serie. Confirmar año/modelo y referencias por VIN.",
+status:"ESTADO",research:"Investigación",statusDesc:"Todavía no hay lista de piezas validada ni instalación documentada.",
+specTitle:"Configuración Brembo de referencia",
+specIntro:"Toyota España describe el equipo Brembo de la gama 2018 con pinzas de cuatro pistones delante y dos detrás. Toyota Australia publica espesores y diámetros de disco para su configuración Brembo; las especificaciones pueden variar por mercado y deben contrastarse antes de usarlas para comprar recambios.",
+frontAxle:"EJE DELANTERO",frontDesc:"Disco ventilado · 326 mm de diámetro · 30 mm de espesor según Toyota Australia.",
+rearAxle:"EJE TRASERO",rearDesc:"Disco ventilado · 316 mm de diámetro · 20 mm de espesor según Toyota Australia.",
+tableItem:"Elemento",tableSpec:"Dato publicado",tableNote:"Observación",frontCaliper:"Pinza delantera",verifyMarket:"Confirmar referencia y lado por VIN/mercado.",frontDisc:"Disco delantero",diameterThickness:"Diámetro × espesor; dato de Toyota Australia.",rearCaliper:"Pinza trasera",rearDisc:"Disco trasero",pads:"Pastillas",specificPads:"Compuesto específico",padNote:"Identificar referencias exactas delanteras y traseras.",
+specCautionTitle:"Nota sobre medidas",specCaution:"La nota de prensa de Toyota España confirma los diámetros de 326 y 316 mm, pero su texto publicado contiene una inconsistencia en el espesor. Por eso esta ficha utiliza 326 × 30 mm y 316 × 20 mm, que aparecen en la nota oficial australiana. Verificar siempre con el catálogo de piezas del mercado del vehículo.",
+compatTitle:"Compatibilidad: comprobaciones pendientes",compatIntro:"No se debe dar por hecho que el conjunto Brembo de la versión posterior se instala directamente en un GT86 2012–2016. Antes de definir el kit OEM hay que comparar catálogos y medidas de ambos vehículos.",
+noAssume:"No asumir compatibilidad directa.",noAssumeText:"Que el sistema Brembo sea original de un GT86 no demuestra por sí solo que todas las piezas encajen en cualquier año, acabado o mercado de GT86.",
+check1:"Obtener VIN, fecha de fabricación, mercado y acabado del GT86 receptor.",check2:"Obtener VIN o referencias exactas del vehículo donante Brembo.",check3:"Comparar manguetas, anclajes, soportes y tornillería de pinza.",check4:"Confirmar desplazamiento, diámetro, espesor, altura y campana de los discos.",check5:"Comprobar latiguillos, racores, sensores y recorrido sin tensión.",check6:"Verificar llanta: diámetro interior, forma de radios y holgura con pinza.",check7:"Verificar freno de estacionamiento trasero y compatibilidad del conjunto de disco.",check8:"Confirmar cilindro maestro, servofreno, ABS/VSC y equilibrio de frenada.",check9:"Obtener pares de apriete y procedimiento de montaje/purgado de manual Toyota aplicable.",check10:"Consultar homologación y requisitos ITV en España antes de circular.",
+checklistNote:"La lista es un control de investigación. Marcar una casilla solo cuando exista documentación que lo respalde.",
+partsTitle:"Lista preliminar de componentes",partsIntro:"La siguiente lista sirve para organizar la búsqueda. No son referencias de compra ni confirma que cada componente sea necesario o compatible.",
+component:"Componente",whatToConfirm:"Qué confirmar",state:"Estado",frontCalipers:"Pinzas delanteras (izq./der.)",partConfirm1:"Referencia OEM, pistones, soportes y tornillería.",rearCalipers:"Pinzas traseras (izq./der.)",partConfirm2:"Referencia OEM, mecanismo de estacionamiento y anclaje.",discs:"Discos delanteros y traseros",partConfirm3:"Diámetro, espesor, altura, offset, ventilación y sentido.",padsRows:"Pastillas y herrajes",partConfirm4:"Referencias, sensores si aplica, clips y muelles.",hoses:"Latiguillos y racores",partConfirm5:"Longitud, roscas, asientos y homologación.",other:"Guardapolvos, chapas y fijaciones",partConfirm6:"Interferencias, protección y referencias por catálogo.",pending:"Pendiente",
+planTitle:"Plan de trabajo del proyecto",step1Title:"Identificar los dos vehículos",step1Text:"Registrar VIN/mercado/acabado del GT86 2012–2016 y localizar un donante o catálogo fiable del GT86 Brembo.",
+step2Title:"Cruzar referencias OEM",step2Text:"Consultar catálogo Toyota por VIN y comparar cada referencia del sistema de frenos, sin comprar piezas basándose solo en el año.",
+step3Title:"Validar geometría y sistema",step3Text:"Verificar anclajes, discos, llantas, hidráulica, ABS/VSC y freno de estacionamiento con documentación técnica.",
+step4Title:"Revisar legalidad y montaje",step4Text:"Consultar un ingeniero/servicio de homologación y un taller cualificado. Obtener el procedimiento y pares de apriete correctos.",
+step5Title:"Documentar el resultado",step5Text:"Añadir referencias verificadas, fotografías propias, facturas, mediciones y pruebas realizadas por profesionales.",
+installTitle:"Instalación y seguridad",installText:"Esta página no proporciona instrucciones operativas para desmontar o montar frenos. Una intervención incorrecta puede provocar pérdida de frenada. El montaje, purgado, comprobación de fugas, verificación de ABS/VSC y prueba dinámica deben realizarse conforme al manual de reparación Toyota aplicable y por personal cualificado.",
+legalTitle:"Homologación en España",legalText:"Una modificación del sistema de frenado puede considerarse reforma de importancia. Antes de realizarla, consulta el Manual de Reformas de Vehículos vigente, una estación ITV y un servicio técnico de reformas para conocer documentación, ensayos y legalización exigibles al caso concreto.",
+sourcesTitle:"Fuentes y documentación",sourceNote:"Las fuentes públicas sirven como punto de partida. Para identificar referencias OEM y procedimientos de servicio se necesita el catálogo de piezas y manual de reparación correspondiente al VIN y mercado.",
+footer:"Biblioteca técnica de automoción"
+},
+en:{
+navOverview:"Overview",navSpecs:"Specifications",navCompatibility:"Compatibility",navPlan:"Project plan",navSources:"Sources",
+eyebrow:"TECHNICAL PROJECT · BRAKE SYSTEM",titleAccent:"OEM BREMBO UPGRADE",
+lead:"Research documentation for retrofitting the later GT86 factory Brembo system to an early GT86 (2012–2016).",
+safetyTitle:"SAFETY — RESEARCH DOCUMENT",
+safetyText:"Brakes are a safety-critical system. This page is not an installation manual and does not confirm a plug-and-play fitment. Compatibility, part numbers, torque values, bleeding procedure and road legality must be verified for the exact VIN and market using Toyota documentation and a qualified professional.",
+projectAim:"Project objective",
+aimText:"Research and document a conversion using OEM Brembo components, using the system fitted by Toyota to the 2018 GT86 range in Spain as the reference. The aim is to identify the required factory parts, determine which recipient-vehicle components may be retained, and establish the checks required before buying or fitting anything.",
+target:"RECIPIENT VEHICLE",targetDesc:"Early generation, model years 2012–2016. Confirm build date, trim and market.",
+donor:"DONOR REFERENCE",donorDesc:"Spanish-market range announced with Brembo brakes as standard. Confirm model year and part numbers by VIN.",
+status:"STATUS",research:"Research",statusDesc:"No validated parts list or documented installation yet.",
+specTitle:"Reference Brembo configuration",
+specIntro:"Toyota Spain describes the 2018-range Brembo system with four-piston front and two-piston rear calipers. Toyota Australia publishes disc diameters and thicknesses for its Brembo configuration; specifications may vary by market and must be checked before ordering parts.",
+frontAxle:"FRONT AXLE",frontDesc:"Ventilated disc · 326 mm diameter · 30 mm thickness according to Toyota Australia.",
+rearAxle:"REAR AXLE",rearDesc:"Ventilated disc · 316 mm diameter · 20 mm thickness according to Toyota Australia.",
+tableItem:"Item",tableSpec:"Published specification",tableNote:"Notes",frontCaliper:"Front caliper",verifyMarket:"Verify part number and side by VIN/market.",frontDisc:"Front disc",diameterThickness:"Diameter × thickness; Toyota Australia specification.",rearCaliper:"Rear caliper",rearDisc:"Rear disc",pads:"Brake pads",specificPads:"Specific compound",padNote:"Identify exact front and rear part numbers.",
+specCautionTitle:"Specification note",specCaution:"Toyota Spain's press release confirms 326 and 316 mm disc diameters, but its published text contains an inconsistency in the thickness figures. This page therefore uses 326 × 30 mm and 316 × 20 mm, as stated in Toyota Australia's official release. Always verify against the parts catalogue for the vehicle's market.",
+compatTitle:"Compatibility: checks still required",compatIntro:"Do not assume the later-version Brembo assembly directly fits a 2012–2016 GT86. Before defining the OEM conversion, compare the parts catalogues and physical dimensions of both vehicles.",
+noAssume:"Do not assume direct compatibility.",noAssumeText:"The fact that the Brembo system is factory equipment on a GT86 does not by itself prove that every component fits every GT86 year, trim or market.",
+check1:"Obtain the recipient GT86 VIN, build date, market and trim.",check2:"Obtain the Brembo donor VIN or exact donor part numbers.",check3:"Compare steering knuckles, mounting points, caliper brackets and fasteners.",check4:"Confirm disc offset, diameter, thickness, height and hat dimensions.",check5:"Check brake hoses, fittings, sensors and hose routing with no tension.",check6:"Check wheel clearance: inner barrel, spoke profile and caliper clearance.",check7:"Verify rear parking-brake arrangement and disc assembly compatibility.",check8:"Confirm master cylinder, brake booster, ABS/VSC and brake balance.",check9:"Obtain the correct Toyota repair-manual torque values and fitting/bleeding procedure.",check10:"Check Spanish vehicle-modification approval and ITV requirements before road use.",
+checklistNote:"This is a research checklist. Tick an item only when supported by documentation.",
+partsTitle:"Preliminary component list",partsIntro:"Use this list to organise research. These are not purchasing part numbers and do not confirm that every component is required or compatible.",
+component:"Component",whatToConfirm:"What to verify",state:"Status",frontCalipers:"Front calipers (LH/RH)",partConfirm1:"OEM part number, pistons, brackets and fasteners.",rearCalipers:"Rear calipers (LH/RH)",partConfirm2:"OEM part number, parking-brake mechanism and mounting.",discs:"Front and rear discs",partConfirm3:"Diameter, thickness, height, offset, ventilation and direction.",padsRows:"Pads and hardware",partConfirm4:"Part numbers, sensors if applicable, clips and springs.",hoses:"Brake hoses and fittings",partConfirm5:"Length, threads, seats and approval.",other:"Dust shields, backing plates and fasteners",partConfirm6:"Clearance, protection and catalogue references.",pending:"Pending",
+planTitle:"Project work plan",step1Title:"Identify both vehicles",step1Text:"Record the recipient 2012–2016 GT86 VIN/market/trim and locate a reliable Brembo donor or donor catalogue.",
+step2Title:"Cross-check OEM part numbers",step2Text:"Use the Toyota parts catalogue by VIN and compare every brake-system reference. Do not order parts based on model year alone.",
+step3Title:"Validate geometry and systems",step3Text:"Verify mounts, discs, wheels, hydraulics, ABS/VSC and parking brake using technical documentation.",
+step4Title:"Check legal approval and installation",step4Text:"Consult a vehicle-approval engineer/service and a qualified workshop. Obtain the correct procedure and torque specifications.",
+step5Title:"Document the outcome",step5Text:"Add verified part numbers, original photographs, invoices, measurements and tests performed by professionals.",
+installTitle:"Installation and safety",installText:"This page does not provide operational instructions for removing or installing brakes. Incorrect work can cause brake failure. Installation, bleeding, leak checks, ABS/VSC verification and road testing must follow the applicable Toyota repair manual and be carried out by qualified personnel.",
+legalTitle:"Vehicle approval in Spain",legalText:"A brake-system modification may be classified as a regulated vehicle modification. Before proceeding, consult the current Spanish Vehicle Reform Manual, an ITV inspection station and an authorised technical service to establish the required documents, tests and approval route.",
+sourcesTitle:"Sources and documentation",sourceNote:"Public sources are a starting point. OEM part numbers and service procedures require the parts catalogue and repair manual applicable to the exact VIN and market.",
+footer:"Automotive technical library"
+}};
+function setLanguage(lang){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.getAttribute("data-i18n");
+  if(translations[lang][key]) el.textContent=translations[lang][key];
+ });
+ document.getElementById("esBtn").classList.toggle("active",lang==="es");
+ document.getElementById("enBtn").classList.toggle("active",lang==="en");
+ try{localStorage.setItem("autolab-language",lang)}catch(e){}
+}
+document.getElementById("esBtn").addEventListener("click",()=>setLanguage("es"));
+document.getElementById("enBtn").addEventListener("click",()=>setLanguage("en"));
+let initial="es";try{initial=localStorage.getItem("autolab-language")||"es"}catch(e){}
+setLanguage(initial);
+</script>
+</body>
+</html>
