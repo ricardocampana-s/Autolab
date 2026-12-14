@@ -77,6 +77,7 @@ footer{border-top:1px solid var(--line);margin-top:35px;padding:27px 0 40px;colo
    <ul class="navlinks">
     <li><a href="#overview" data-i18n="navOverview">Resumen</a></li>
     <li><a href="#specs" data-i18n="navSpecs">Especificaciones</a></li>
+    <li><a href="#sti-retrofit" data-i18n="navSti">Conversión STI</a></li>
     <li><a href="#compatibility" data-i18n="navCompatibility">Compatibilidad</a></li>
     <li><a href="#plan" data-i18n="navPlan">Plan de trabajo</a></li>
     <li><a href="#sources" data-i18n="navSources">Fuentes</a></li>
@@ -168,6 +169,42 @@ footer{border-top:1px solid var(--line);margin-top:35px;padding:27px 0 40px;colo
   </table>
  </section>
 
+ <section id="sti-retrofit">
+  <h2 data-i18n="stiTitle">Alternativa documentada: conversión Subaru STI</h2>
+  <p data-i18n="stiIntro">El texto de referencia aportado describe una conversión de pinzas Brembo OEM procedentes de Subaru Impreza WRX STI a la plataforma GT86/BRZ. Es una experiencia publicada por un usuario, no una especificación de Toyota ni una validación de compatibilidad para todos los GT86.</p>
+  <div class="callout warn"><strong data-i18n="stiWarningTitle">No confundir con el paquete Brembo OEM del GT86.</strong><p data-i18n="stiWarningText">Esta conversión utiliza pinzas de otra familia de vehículos y puede requerir componentes y modificaciones adicionales. Las referencias y medidas siguientes se transcriben del texto aportado y deben tratarse como datos pendientes de verificación. No constituyen instrucciones de montaje ni una recomendación de compra.</p></div>
+  <h3 data-i18n="stiCalipersTitle">Pinzas donantes descritas</h3>
+  <table><thead><tr><th data-i18n="stiAxis">Eje</th><th data-i18n="stiDonor">Donante indicado en el texto</th><th data-i18n="stiCheck">Verificación necesaria</th></tr></thead><tbody>
+   <tr><td data-i18n="front">Delantero</td><td>Subaru Impreza STI 2003+</td><td data-i18n="stiCaliperCheck">Referencia exacta, lado, anclaje, orientación de purgadores y pistones.</td></tr>
+   <tr><td data-i18n="rear">Trasero</td><td>Subaru Impreza STI 2008+</td><td data-i18n="stiRearCheck">Referencia exacta, anclaje y compatibilidad con freno de estacionamiento.</td></tr>
+  </tbody></table>
+  <h3 data-i18n="stiDiscTitle">Discos indicados en la publicación</h3>
+  <table><thead><tr><th data-i18n="stiDiscType">Disco</th><th data-i18n="stiDimensions">Dimensiones publicadas</th><th data-i18n="stiCode">Referencia citada</th></tr></thead><tbody>
+   <tr><td data-i18n="front">Delantero</td><td>326 × 30 mm · altura 53 mm · mínimo 28 mm</td><td>DBA4654 XS</td></tr>
+   <tr><td data-i18n="rear">Trasero</td><td>316 × 20 mm · altura 63,5 mm · mínimo 18 mm</td><td>DBA42656 XS</td></tr>
+  </tbody></table>
+  <p class="small" data-i18n="stiDiscNote">La publicación también cita agujero central de 58 mm y patrón de 5/10 taladros. Confirmar todas las cotas, referencia y aplicación en el catálogo oficial DBA.</p>
+  <h3 data-i18n="stiStockTitle">Medidas de discos originales citadas para BRZ</h3>
+  <table><thead><tr><th data-i18n="stiDiscType">Disco</th><th data-i18n="stiDimensions">Dimensiones publicadas</th><th data-i18n="stiMinimum">Espesor mínimo citado</th></tr></thead><tbody>
+   <tr><td data-i18n="front">Delantero</td><td>294 mm diámetro × 24 mm espesor · altura 57 mm</td><td>22 mm</td></tr>
+   <tr><td data-i18n="rear">Trasero</td><td>290 mm diámetro × 18 mm espesor · altura 64 mm</td><td>16 mm</td></tr>
+  </tbody></table>
+  <p class="small" data-i18n="stiStockNote">Medidas transcritas de la publicación para una versión BRZ Grade High/Europa; no extrapolar a cualquier GT86 sin comprobar mercado, acabado y VIN.</p>
+  <h3 data-i18n="stiPadsTitle">Pastillas y latiguillos citados</h3>
+  <table><thead><tr><th data-i18n="component">Componente</th><th data-i18n="stiReference">Referencia aportada</th><th data-i18n="stiCaution">Observación</th></tr></thead><tbody>
+   <tr><td data-i18n="frontPads">Pastillas delanteras</td><td>Pagid RS-15 · U2487</td><td data-i18n="verifyApplication">Verificar forma, dimensiones y aplicación exacta.</td></tr>
+   <tr><td data-i18n="rearPads">Pastillas traseras</td><td>Ferodo Racing DS3000 · FCP1562R</td><td data-i18n="trackOnly">Compuesto de competición; el fabricante indica que no es apto para carretera.</td></tr>
+   <tr><td data-i18n="hoses">Latiguillos</td><td>HEL Brake Line Kit — Subaru BRZ con STI Brembos</td><td data-i18n="hoseCaution">Confirmar referencia del kit, racores, longitud y homologación para el vehículo concreto.</td></tr>
+  </tbody></table>
+  <div class="callout warn"><strong data-i18n="stiModTitle">Modificaciones descritas por el autor: no validadas</strong><ul>
+   <li data-i18n="stiMod1">Uso de latiguillos Brembo OEM Subaru y modificación de la chapa guardapolvo trasera.</li>
+   <li data-i18n="stiMod2">El autor menciona cambiar la orientación de los purgadores delanteros; no realizarlo sin un procedimiento de ingeniería y verificación específico.</li>
+   <li data-i18n="stiMod3">También describe recortes o rebajes en chapas protectoras y ajustes de espacio. No se consideran procedimientos aprobados.</li>
+   <li data-i18n="stiMod4">La publicación advierte de que el disco trasero DBA4655 tiene una altura distinta (67,5 mm) frente a los 63,5 mm atribuidos al DBA42656. No sustituir referencias ni añadir separadores basándose en esa experiencia sin validación técnica.</li>
+  </ul></div>
+  <div class="callout blue"><strong data-i18n="stiSourceTitle">Procedencia y estado de estos datos</strong><p data-i18n="stiSourceText">Datos transcritos de una publicación de usuario facilitada para AUTOLAB. No se ha aportado el enlace original, fecha, VIN, mercado exacto ni documentación de fabricante que confirme la aplicación. Estado: referencia comunitaria pendiente de contraste con Subaru, Toyota, Brembo, DBA, Pagid, Ferodo y HEL.</p></div>
+ </section>
+
  <section id="plan">
   <h2 data-i18n="planTitle">Plan de trabajo del proyecto</h2>
   <div class="steps">
@@ -206,7 +243,7 @@ footer{border-top:1px solid var(--line);margin-top:35px;padding:27px 0 40px;colo
 <script>
 const translations={
 es:{
-navOverview:"Resumen",navSpecs:"Especificaciones",navCompatibility:"Compatibilidad",navPlan:"Plan de trabajo",navSources:"Fuentes",
+navOverview:"Resumen",navSpecs:"Especificaciones",navSti:"Conversión STI",navCompatibility:"Compatibilidad",navPlan:"Plan de trabajo",navSources:"Fuentes",
 eyebrow:"PROYECTO TÉCNICO · SISTEMA DE FRENOS",titleAccent:"OEM BREMBO UPGRADE",
 lead:"Documentación de investigación para adaptar el sistema Brembo original del GT86 posterior a un GT86 de primera fase (2012–2016).",
 safetyTitle:"SEGURIDAD — DOCUMENTO DE INVESTIGACIÓN",
@@ -235,11 +272,11 @@ step4Title:"Revisar legalidad y montaje",step4Text:"Consultar un ingeniero/servi
 step5Title:"Documentar el resultado",step5Text:"Añadir referencias verificadas, fotografías propias, facturas, mediciones y pruebas realizadas por profesionales.",
 installTitle:"Instalación y seguridad",installText:"Esta página no proporciona instrucciones operativas para desmontar o montar frenos. Una intervención incorrecta puede provocar pérdida de frenada. El montaje, purgado, comprobación de fugas, verificación de ABS/VSC y prueba dinámica deben realizarse conforme al manual de reparación Toyota aplicable y por personal cualificado.",
 legalTitle:"Homologación en España",legalText:"Una modificación del sistema de frenado puede considerarse reforma de importancia. Antes de realizarla, consulta el Manual de Reformas de Vehículos vigente, una estación ITV y un servicio técnico de reformas para conocer documentación, ensayos y legalización exigibles al caso concreto.",
-sourcesTitle:"Fuentes y documentación",sourceNote:"Las fuentes públicas sirven como punto de partida. Para identificar referencias OEM y procedimientos de servicio se necesita el catálogo de piezas y manual de reparación correspondiente al VIN y mercado.",
+stiTitle:"Alternativa documentada: conversión Subaru STI",stiIntro:"El texto de referencia aportado describe una conversión de pinzas Brembo OEM procedentes de Subaru Impreza WRX STI a la plataforma GT86/BRZ. Es una experiencia publicada por un usuario, no una especificación de Toyota ni una validación de compatibilidad para todos los GT86.",stiWarningTitle:"No confundir con el paquete Brembo OEM del GT86.",stiWarningText:"Esta conversión utiliza pinzas de otra familia de vehículos y puede requerir componentes y modificaciones adicionales. Las referencias y medidas siguientes se transcriben del texto aportado y deben tratarse como datos pendientes de verificación. No constituyen instrucciones de montaje ni una recomendación de compra.",stiCalipersTitle:"Pinzas donantes descritas",stiAxis:"Eje",stiDonor:"Donante indicado en el texto",stiCheck:"Verificación necesaria",front:"Delantero",rear:"Trasero",stiCaliperCheck:"Referencia exacta, lado, anclaje, orientación de purgadores y pistones.",stiRearCheck:"Referencia exacta, anclaje y compatibilidad con freno de estacionamiento.",stiDiscTitle:"Discos indicados en la publicación",stiDiscType:"Disco",stiDimensions:"Dimensiones publicadas",stiCode:"Referencia citada",stiDiscNote:"La publicación también cita agujero central de 58 mm y patrón de 5/10 taladros. Confirmar todas las cotas, referencia y aplicación en el catálogo oficial DBA.",stiStockTitle:"Medidas de discos originales citadas para BRZ",stiMinimum:"Espesor mínimo citado",stiStockNote:"Medidas transcritas de la publicación para una versión BRZ Grade High/Europa; no extrapolar a cualquier GT86 sin comprobar mercado, acabado y VIN.",stiPadsTitle:"Pastillas y latiguillos citados",stiReference:"Referencia aportada",stiCaution:"Observación",frontPads:"Pastillas delanteras",rearPads:"Pastillas traseras",verifyApplication:"Verificar forma, dimensiones y aplicación exacta.",trackOnly:"Compuesto de competición; el fabricante indica que no es apto para carretera.",hoseCaution:"Confirmar referencia del kit, racores, longitud y homologación para el vehículo concreto.",stiModTitle:"Modificaciones descritas por el autor: no validadas",stiMod1:"Uso de latiguillos Brembo OEM Subaru y modificación de la chapa guardapolvo trasera.",stiMod2:"El autor menciona cambiar la orientación de los purgadores delanteros; no realizarlo sin un procedimiento de ingeniería y verificación específico.",stiMod3:"También describe recortes o rebajes en chapas protectoras y ajustes de espacio. No se consideran procedimientos aprobados.",stiMod4:"La publicación advierte de que el disco trasero DBA4655 tiene una altura distinta (67,5 mm) frente a los 63,5 mm atribuidos al DBA42656. No sustituir referencias ni añadir separadores basándose en esa experiencia sin validación técnica.",stiSourceTitle:"Procedencia y estado de estos datos",stiSourceText:"Datos transcritos de una publicación de usuario facilitada para AUTOLAB. No se ha aportado el enlace original, fecha, VIN, mercado exacto ni documentación de fabricante que confirme la aplicación. Estado: referencia comunitaria pendiente de contraste con Subaru, Toyota, Brembo, DBA, Pagid, Ferodo y HEL.",sourcesTitle:"Fuentes y documentación",sourceNote:"Las fuentes públicas sirven como punto de partida. Para identificar referencias OEM y procedimientos de servicio se necesita el catálogo de piezas y manual de reparación correspondiente al VIN y mercado.",
 footer:"Biblioteca técnica de automoción"
 },
 en:{
-navOverview:"Overview",navSpecs:"Specifications",navCompatibility:"Compatibility",navPlan:"Project plan",navSources:"Sources",
+navOverview:"Overview",navSpecs:"Specifications",navSti:"STI conversion",navCompatibility:"Compatibility",navPlan:"Project plan",navSources:"Sources",
 eyebrow:"TECHNICAL PROJECT · BRAKE SYSTEM",titleAccent:"OEM BREMBO UPGRADE",
 lead:"Research documentation for retrofitting the later GT86 factory Brembo system to an early GT86 (2012–2016).",
 safetyTitle:"SAFETY — RESEARCH DOCUMENT",
@@ -268,7 +305,7 @@ step4Title:"Check legal approval and installation",step4Text:"Consult a vehicle-
 step5Title:"Document the outcome",step5Text:"Add verified part numbers, original photographs, invoices, measurements and tests performed by professionals.",
 installTitle:"Installation and safety",installText:"This page does not provide operational instructions for removing or installing brakes. Incorrect work can cause brake failure. Installation, bleeding, leak checks, ABS/VSC verification and road testing must follow the applicable Toyota repair manual and be carried out by qualified personnel.",
 legalTitle:"Vehicle approval in Spain",legalText:"A brake-system modification may be classified as a regulated vehicle modification. Before proceeding, consult the current Spanish Vehicle Reform Manual, an ITV inspection station and an authorised technical service to establish the required documents, tests and approval route.",
-sourcesTitle:"Sources and documentation",sourceNote:"Public sources are a starting point. OEM part numbers and service procedures require the parts catalogue and repair manual applicable to the exact VIN and market.",
+stiTitle:"Documented alternative: Subaru STI conversion",stiIntro:"The supplied reference text describes a conversion using OEM Brembo calipers from a Subaru Impreza WRX STI on the GT86/BRZ platform. This is a user-reported experience, not a Toyota specification or a compatibility approval for every GT86.",stiWarningTitle:"Do not confuse this with the GT86 OEM Brembo package.",stiWarningText:"This conversion uses calipers from a different vehicle family and may require additional parts and modifications. The part numbers and dimensions below are transcribed from the supplied text and must be treated as unverified. They are not fitting instructions or a purchasing recommendation.",stiCalipersTitle:"Donor calipers described",stiAxis:"Axle",stiDonor:"Donor stated in the text",stiCheck:"Required verification",front:"Front",rear:"Rear",stiCaliperCheck:"Exact part number, side, mounting, bleeder orientation and piston configuration.",stiRearCheck:"Exact part number, mounting and parking-brake compatibility.",stiDiscTitle:"Discs listed in the post",stiDiscType:"Disc",stiDimensions:"Published dimensions",stiCode:"Quoted reference",stiDiscNote:"The post also quotes a 58 mm centre bore and 5/10-hole pattern. Confirm all dimensions, part number and application in DBA's official catalogue.",stiStockTitle:"Original disc dimensions quoted for BRZ",stiMinimum:"Quoted minimum thickness",stiStockNote:"Figures transcribed from the post for a BRZ Grade High/European version; do not apply them to every GT86 without checking market, trim and VIN.",stiPadsTitle:"Pads and brake lines quoted",stiReference:"Supplied reference",stiCaution:"Notes",frontPads:"Front pads",rearPads:"Rear pads",verifyApplication:"Verify shape, dimensions and exact application.",trackOnly:"Competition compound; the manufacturer states it is not suitable for road use.",hoseCaution:"Confirm kit reference, fittings, length and approval for the specific vehicle.",stiModTitle:"Modifications described by the author: not validated",stiMod1:"Use of Subaru OEM Brembo brake lines and modification of the rear dust shield.",stiMod2:"The author mentions changing the orientation of the front bleeders; do not do this without a specific engineering procedure and verification.",stiMod3:"The post also describes trimming or reducing backing plates and clearance adjustments. These are not treated as approved procedures.",stiMod4:"The post warns that the rear DBA4655 disc has a different height (67.5 mm) from the 63.5 mm attributed to DBA42656. Do not substitute references or add spacers based on that account without technical validation.",stiSourceTitle:"Data origin and status",stiSourceText:"Data transcribed from a user post supplied for AUTOLAB. The original URL, date, VIN, exact market and manufacturer documentation confirming fitment were not provided. Status: community reference pending verification with Subaru, Toyota, Brembo, DBA, Pagid, Ferodo and HEL.",sourcesTitle:"Sources and documentation",sourceNote:"Public sources are a starting point. OEM part numbers and service procedures require the parts catalogue and repair manual applicable to the exact VIN and market.",
 footer:"Automotive technical library"
 }};
 function setLanguage(lang){
