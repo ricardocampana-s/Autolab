@@ -250,6 +250,55 @@ section {
     margin-top: 17px;
 }
 
+/* GT86 PROJECT SUBMENU */
+.car-menu {
+    margin-top: 17px;
+}
+
+.car-menu summary {
+    display: inline-block;
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.car-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.car-menu summary::after {
+    content: " +";
+    color: var(--blue);
+}
+
+.car-menu[open] summary::after {
+    content: " −";
+}
+
+.car-submenu {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #172431;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--blue);
+    border-radius: 5px;
+}
+
+.car-submenu a {
+    display: block;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.car-submenu a:hover {
+    color: var(--blue);
+}
+
 /* TECHNICAL AREAS */
 
 .category {
@@ -418,7 +467,12 @@ footer strong {
                 <small>TOYOTA</small>
                 <h3>GT86</h3>
                 <p data-i18n="gt86Desc">Motor bóxer, suspensión y mantenimiento.</p>
-                <a href="coches/toyota-gt86.html" class="card-link" data-i18n="viewDetails">VER INFORMACIÓN →</a>
+                <details class="car-menu">
+                    <summary data-i18n="viewDetails">VER INFORMACIÓN</summary>
+                    <div class="car-submenu">
+                        <a href="coches/toyota-gt86/brembo-upgrade.html" data-i18n="gt86Brembo">Mejora OEM Brembo</a>
+                    </div>
+                </details>
             </div>
         </article>
 
@@ -540,7 +594,8 @@ const translations = {
         zDesc: "Motor VQ35, transmisión, frenos y modificaciones.",
         gt86Desc: "Motor bóxer, suspensión y mantenimiento.",
         mx5Desc: "Motor, frenos, chasis y proyectos DIY.",
-        viewDetails: "VER INFORMACIÓN →",
+        viewDetails: "VER INFORMACIÓN",
+        gt86Brembo: "Mejora OEM Brembo",
 
         mechanicsTitle: "Mecánica y mantenimiento",
         mechanicsDescription: "Sistemas, componentes y procedimientos técnicos.",
@@ -587,7 +642,8 @@ const translations = {
         zDesc: "VQ35 engine, transmission, brakes and modifications.",
         gt86Desc: "Boxer engine, suspension and maintenance.",
         mx5Desc: "Engine, brakes, chassis and DIY projects.",
-        viewDetails: "VIEW DETAILS →",
+        viewDetails: "VIEW DETAILS",
+        gt86Brembo: "Brembo OEM Upgrade",
 
         mechanicsTitle: "Mechanics and maintenance",
         mechanicsDescription: "Systems, components and technical procedures.",
